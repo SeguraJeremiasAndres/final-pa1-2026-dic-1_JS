@@ -80,6 +80,38 @@ public class VehiculoUnitTest {
     }
 
     @Test
+    void factory_conMarcaNula_lanzaCampoObligatorioException() {
+        CampoObligatorioException excepcion = assertThrows(
+                CampoObligatorioException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        null,
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("marca"));
+    }
+
+    @Test
+    void factory_conMarcaEnBlanco_lanzaCampoObligatorioException() {
+        CampoObligatorioException excepcion = assertThrows(
+                CampoObligatorioException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "   ",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("marca"));
+    }
+
+    @Test
     void reconstruir_conIdNulo_lanzaVehiculoInvalidoException() {
         VehiculoInvalidoException excepcion = assertThrows(
                 VehiculoInvalidoException.class,
