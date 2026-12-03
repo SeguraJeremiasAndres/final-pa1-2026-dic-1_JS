@@ -1,5 +1,6 @@
 package vehiculo.usecase;
 
+import vehiculo.exception.VehiculoDuplicadoException;
 import vehiculo.input.RegistrarVehiculoInput;
 import vehiculo.modelo.Vehiculo;
 import vehiculo.output.RegistrarVehiculoRepository;
@@ -14,6 +15,10 @@ public class RegistrarVehiculoUseCase implements RegistrarVehiculoInput {
 
     @Override
     public Vehiculo registrar(Vehiculo vehiculo) {
-        throw new UnsupportedOperationException("pendiente de implementar");
+        if (registrarVehiculoRepository.existsByPatente(vehiculo.getPatente())) {
+            throw new VehiculoDuplicadoException("La patente ya se encuentra registrada");
+        }
+
+        return registrarVehiculoRepository.guardar(vehiculo);
     }
 }
