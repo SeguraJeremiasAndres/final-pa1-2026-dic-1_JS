@@ -14,8 +14,8 @@ import vehiculo.exception.VehiculoNoEncontradoException;
 public class GeneralExceptionHandler {
 
     @ExceptionHandler({FailedMapperException.class, DataBaseException.class})
-    public ResponseEntity<?> handlerBadRequest(Exception ex) {
-        return ResponseEntity.badRequest().body(ex.getMessage());
+    public ResponseEntity<String> handlerBadRequest(Exception ex) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ex.getMessage());
     }
 
     @ExceptionHandler(VehiculoInvalidoException.class)
