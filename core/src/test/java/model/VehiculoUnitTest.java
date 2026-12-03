@@ -3,6 +3,7 @@ package model;
 import org.junit.jupiter.api.Test;
 import vehiculo.exception.PatenteFormatoInvalidoException;
 import vehiculo.exception.PatenteNulaException;
+import vehiculo.exception.VehiculoInvalidoException;
 import vehiculo.modelo.TipoVehiculo;
 import vehiculo.modelo.Vehiculo;
 
@@ -61,8 +62,24 @@ public class VehiculoUnitTest {
         );
     }
 
+    @Test
+    void reconstruir_conIdNulo_lanzaVehiculoInvalidoException() {
+        VehiculoInvalidoException excepcion = assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.reconstruir(
+                        null,
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("id"));
+    }
+
     // TODO: Agregar tests para cubrir el resto de las restricciones del enunciado:
-    // - reconstruir con id nulo
     // - patente vacía / en blanco
     // - marca nula / vacía
     // - fecha de ingreso nula / posterior a la actual
