@@ -8,8 +8,7 @@ import vehiculo.modelo.Vehiculo;
 public class VehiculoServiceMapper {
 
     public Vehiculo toDomain(VehiculoDTO dto) {
-        return Vehiculo.reconstruir(
-                dto.id(),
+        return Vehiculo.factory(
                 dto.patente(),
                 dto.marca(),
                 dto.fechaIngreso(),

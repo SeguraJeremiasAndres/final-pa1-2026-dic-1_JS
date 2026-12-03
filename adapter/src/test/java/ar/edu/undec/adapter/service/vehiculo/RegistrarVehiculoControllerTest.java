@@ -45,6 +45,4 @@ public class RegistrarVehiculoControllerTest {
         assertNotNull(response.getBody());
     }
 
-    // TODO: Agregar tests para los endpoints GET /vehiculos, GET /vehiculos/{patente}
-    // y verificación de respuestas ante errores (400, 404, 409).
 }
