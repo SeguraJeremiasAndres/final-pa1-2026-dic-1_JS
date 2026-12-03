@@ -72,6 +72,4 @@ public class RegistrarVehiculoUseCaseTest {
         verify(registrarVehiculoRepository).existsByPatente("AB123CD");
         verify(registrarVehiculoRepository, never()).guardar(any(Vehiculo.class));
     }
-
-    // TODO: Crear las clases de test para ListarVehiculosUseCase y BuscarVehiculoPorPatenteUseCase.
 }
