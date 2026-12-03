@@ -1,6 +1,7 @@
 package vehiculo.modelo;
 
 import vehiculo.exception.CampoObligatorioException;
+import vehiculo.exception.FechaIngresoInvalidaException;
 import vehiculo.exception.PatenteFormatoInvalidoException;
 import vehiculo.exception.PatenteNulaException;
 
@@ -40,6 +41,7 @@ public class Vehiculo {
         validarPatente(patente);
         validarObligatorio(marca, "marca");
         validarObligatorio(fechaIngreso, "fechaIngreso");
+        validarFechaIngreso(fechaIngreso);
 
         return new Vehiculo(id, patente, marca, fechaIngreso, tipo, tarifaDiaria);
     }
@@ -53,6 +55,12 @@ public class Vehiculo {
     private static void validarObligatorio(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
             throw new CampoObligatorioException("El campo " + campo + " es obligatorio");
+        }
+    }
+
+    private static void validarFechaIngreso(LocalDate fechaIngreso) {
+        if (fechaIngreso.isAfter(LocalDate.now())) {
+            throw new FechaIngresoInvalidaException("El campo fechaIngreso no puede ser posterior a hoy");
         }
     }
 
