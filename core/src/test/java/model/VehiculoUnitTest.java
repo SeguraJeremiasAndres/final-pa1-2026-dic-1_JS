@@ -112,6 +112,22 @@ public class VehiculoUnitTest {
     }
 
     @Test
+    void factory_conFechaIngresoNula_lanzaCampoObligatorioException() {
+        CampoObligatorioException excepcion = assertThrows(
+                CampoObligatorioException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        null,
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("fechaIngreso"));
+    }
+
+    @Test
     void reconstruir_conIdNulo_lanzaVehiculoInvalidoException() {
         VehiculoInvalidoException excepcion = assertThrows(
                 VehiculoInvalidoException.class,
