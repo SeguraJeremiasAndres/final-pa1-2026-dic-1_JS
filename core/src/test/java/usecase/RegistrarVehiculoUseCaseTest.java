@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import vehiculo.exception.VehiculoDuplicadoException;
 import vehiculo.modelo.TipoVehiculo;
 import vehiculo.modelo.Vehiculo;
 import vehiculo.output.RegistrarVehiculoRepository;
@@ -14,6 +15,8 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
@@ -48,6 +51,25 @@ public class RegistrarVehiculoUseCaseTest {
         verify(registrarVehiculoRepository, times(1)).guardar(vehiculo);
     }
 
-    // TODO: Agregar test para el caso de patente duplicada (VehiculoDuplicadoException)
-    // y crear las clases de test para ListarVehiculosUseCase y BuscarVehiculoPorPatenteUseCase.
+    @Test
+    void registrar_conPatenteExistente_lanzaVehiculoDuplicadoExceptionYNoGuarda() {
+        Vehiculo vehiculo = Vehiculo.factory(
+                "AB123CD",
+                "Toyota",
+                LocalDate.of(2025, 5, 10),
+                TipoVehiculo.CAMIONETA,
+                60000
+        );
+
+        when(registrarVehiculoRepository.existsByPatente("AB123CD")).thenReturn(true);
+
+        VehiculoDuplicadoException excepcion = assertThrows(
+                VehiculoDuplicadoException.class,
+                () -> registrarVehiculoUseCase.registrar(vehiculo)
+        );
+
+        assertTrue(excepcion.getMessage().contains("patente"));
+        verify(registrarVehiculoRepository).existsByPatente("AB123CD");
+        verify(registrarVehiculoRepository, never()).guardar(any(Vehiculo.class));
+    }
 }
