@@ -80,6 +80,20 @@ public class VehiculoUnitTest {
     }
 
     @Test
+    void factory_conPatenteVacia_lanzaCampoObligatorioException() {
+        assertThrows(
+                CampoObligatorioException.class,
+                () -> Vehiculo.factory(
+                        "",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+    }
+
+    @Test
     void factory_conMarcaNula_lanzaCampoObligatorioException() {
         CampoObligatorioException excepcion = assertThrows(
                 CampoObligatorioException.class,
@@ -109,6 +123,20 @@ public class VehiculoUnitTest {
         );
 
         assertTrue(excepcion.getMessage().contains("marca"));
+    }
+
+    @Test
+    void factory_conMarcaVacia_lanzaCampoObligatorioException() {
+        assertThrows(
+                CampoObligatorioException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
     }
 
     @Test
@@ -302,10 +330,4 @@ public class VehiculoUnitTest {
         assertTrue(excepcion.getMessage().contains("id"));
     }
 
-    // TODO: Agregar tests para cubrir el resto de las restricciones del enunciado:
-    // - patente vacía / en blanco
-    // - marca nula / vacía
-    // - fecha de ingreso nula / posterior a la actual
-    // - tipo de vehículo nulo
-    // - tarifa diaria <= 0 y mínimos según tipo (AUTO, UTILITARIO, CAMIONETA)
 }
