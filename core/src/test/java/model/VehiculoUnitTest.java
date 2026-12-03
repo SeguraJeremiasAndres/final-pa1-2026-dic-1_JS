@@ -1,6 +1,7 @@
 package model;
 
 import org.junit.jupiter.api.Test;
+import vehiculo.exception.CampoObligatorioException;
 import vehiculo.exception.PatenteFormatoInvalidoException;
 import vehiculo.exception.PatenteNulaException;
 import vehiculo.exception.VehiculoInvalidoException;
@@ -60,6 +61,22 @@ public class VehiculoUnitTest {
                         60000
                 )
         );
+    }
+
+    @Test
+    void factory_conPatenteEnBlanco_lanzaCampoObligatorioException() {
+        CampoObligatorioException excepcion = assertThrows(
+                CampoObligatorioException.class,
+                () -> Vehiculo.factory(
+                        "   ",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("patente"));
     }
 
     @Test
