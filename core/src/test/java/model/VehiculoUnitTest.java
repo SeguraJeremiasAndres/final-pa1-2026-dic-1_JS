@@ -173,6 +173,38 @@ public class VehiculoUnitTest {
     }
 
     @Test
+    void factory_conTarifaDiariaCero_lanzaVehiculoInvalidoException() {
+        VehiculoInvalidoException excepcion = assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        0
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("tarifaDiaria"));
+    }
+
+    @Test
+    void factory_conTarifaDiariaNegativa_lanzaVehiculoInvalidoException() {
+        VehiculoInvalidoException excepcion = assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        -1
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("tarifaDiaria"));
+    }
+
+    @Test
     void reconstruir_conIdNulo_lanzaVehiculoInvalidoException() {
         VehiculoInvalidoException excepcion = assertThrows(
                 VehiculoInvalidoException.class,
