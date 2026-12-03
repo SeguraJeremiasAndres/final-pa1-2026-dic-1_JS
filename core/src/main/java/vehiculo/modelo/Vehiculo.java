@@ -39,6 +39,7 @@ public class Vehiculo {
         validarObligatorio(id, "id");
         validarPatente(patente);
         validarObligatorio(marca, "marca");
+        validarObligatorio(fechaIngreso, "fechaIngreso");
 
         return new Vehiculo(id, patente, marca, fechaIngreso, tipo, tarifaDiaria);
     }
