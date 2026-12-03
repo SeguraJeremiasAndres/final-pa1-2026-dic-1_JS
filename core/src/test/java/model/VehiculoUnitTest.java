@@ -128,6 +128,35 @@ public class VehiculoUnitTest {
     }
 
     @Test
+    void factory_conFechaIngresoPosteriorAHoy_lanzaVehiculoInvalidoException() {
+        VehiculoInvalidoException excepcion = assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.now().plusDays(1),
+                        TipoVehiculo.CAMIONETA,
+                        60000
+                )
+        );
+
+        assertTrue(excepcion.getMessage().contains("fechaIngreso"));
+    }
+
+    @Test
+    void factory_conFechaIngresoDeHoy_creaVehiculo() {
+        Vehiculo vehiculo = Vehiculo.factory(
+                "AB123CD",
+                "Toyota",
+                LocalDate.now(),
+                TipoVehiculo.CAMIONETA,
+                60000
+        );
+
+        assertEquals(LocalDate.now(), vehiculo.getFechaIngreso());
+    }
+
+    @Test
     void reconstruir_conIdNulo_lanzaVehiculoInvalidoException() {
         VehiculoInvalidoException excepcion = assertThrows(
                 VehiculoInvalidoException.class,
