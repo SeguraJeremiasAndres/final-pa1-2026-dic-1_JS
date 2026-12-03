@@ -205,6 +205,87 @@ public class VehiculoUnitTest {
     }
 
     @Test
+    void factory_conAutoPorDebajoDeTarifaMinima_lanzaVehiculoInvalidoException() {
+        assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.AUTO,
+                        29999
+                )
+        );
+    }
+
+    @Test
+    void factory_conAutoEnTarifaMinima_creaVehiculo() {
+        Vehiculo vehiculo = Vehiculo.factory(
+                "AB123CD",
+                "Toyota",
+                LocalDate.of(2025, 5, 10),
+                TipoVehiculo.AUTO,
+                30000
+        );
+
+        assertEquals(30000, vehiculo.getTarifaDiaria());
+    }
+
+    @Test
+    void factory_conUtilitarioPorDebajoDeTarifaMinima_lanzaVehiculoInvalidoException() {
+        assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.UTILITARIO,
+                        44999
+                )
+        );
+    }
+
+    @Test
+    void factory_conUtilitarioEnTarifaMinima_creaVehiculo() {
+        Vehiculo vehiculo = Vehiculo.factory(
+                "AB123CD",
+                "Toyota",
+                LocalDate.of(2025, 5, 10),
+                TipoVehiculo.UTILITARIO,
+                45000
+        );
+
+        assertEquals(45000, vehiculo.getTarifaDiaria());
+    }
+
+    @Test
+    void factory_conCamionetaPorDebajoDeTarifaMinima_lanzaVehiculoInvalidoException() {
+        assertThrows(
+                VehiculoInvalidoException.class,
+                () -> Vehiculo.factory(
+                        "AB123CD",
+                        "Toyota",
+                        LocalDate.of(2025, 5, 10),
+                        TipoVehiculo.CAMIONETA,
+                        54999
+                )
+        );
+    }
+
+    @Test
+    void factory_conCamionetaEnTarifaMinima_creaVehiculo() {
+        Vehiculo vehiculo = Vehiculo.factory(
+                "AB123CD",
+                "Toyota",
+                LocalDate.of(2025, 5, 10),
+                TipoVehiculo.CAMIONETA,
+                55000
+        );
+
+        assertEquals(55000, vehiculo.getTarifaDiaria());
+    }
+
+    @Test
     void reconstruir_conIdNulo_lanzaVehiculoInvalidoException() {
         VehiculoInvalidoException excepcion = assertThrows(
                 VehiculoInvalidoException.class,
