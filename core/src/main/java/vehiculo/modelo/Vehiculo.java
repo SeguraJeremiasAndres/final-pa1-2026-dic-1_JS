@@ -1,5 +1,6 @@
 package vehiculo.modelo;
 
+import vehiculo.exception.CampoObligatorioException;
 import vehiculo.exception.PatenteFormatoInvalidoException;
 import vehiculo.exception.PatenteNulaException;
 
@@ -35,9 +36,16 @@ public class Vehiculo {
 
     public static Vehiculo reconstruir(UUID id, String patente, String marca, LocalDate fechaIngreso,
                                        TipoVehiculo tipo, double tarifaDiaria) {
+        validarObligatorio(id, "id");
         validarPatente(patente);
 
         return new Vehiculo(id, patente, marca, fechaIngreso, tipo, tarifaDiaria);
+    }
+
+    private static void validarObligatorio(Object valor, String campo) {
+        if (valor == null) {
+            throw new CampoObligatorioException("El campo " + campo + " es obligatorio");
+        }
     }
 
     private static void validarPatente(String patente) {
