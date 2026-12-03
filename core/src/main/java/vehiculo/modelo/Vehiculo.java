@@ -4,6 +4,7 @@ import vehiculo.exception.CampoObligatorioException;
 import vehiculo.exception.FechaIngresoInvalidaException;
 import vehiculo.exception.PatenteFormatoInvalidoException;
 import vehiculo.exception.PatenteNulaException;
+import vehiculo.exception.TarifaDiariaInvalidaException;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -43,6 +44,7 @@ public class Vehiculo {
         validarObligatorio(fechaIngreso, "fechaIngreso");
         validarObligatorio(tipo, "tipo");
         validarFechaIngreso(fechaIngreso);
+        validarTarifaDiaria(tarifaDiaria, tipo);
 
         return new Vehiculo(id, patente, marca, fechaIngreso, tipo, tarifaDiaria);
     }
@@ -62,6 +64,17 @@ public class Vehiculo {
     private static void validarFechaIngreso(LocalDate fechaIngreso) {
         if (fechaIngreso.isAfter(LocalDate.now())) {
             throw new FechaIngresoInvalidaException("El campo fechaIngreso no puede ser posterior a hoy");
+        }
+    }
+
+    private static void validarTarifaDiaria(double tarifaDiaria, TipoVehiculo tipo) {
+        if (!(tarifaDiaria > 0)) {
+            throw new TarifaDiariaInvalidaException("El campo tarifaDiaria debe ser mayor a cero");
+        }
+        if (tarifaDiaria < tipo.getTarifaDiariaMinima()) {
+            throw new TarifaDiariaInvalidaException(
+                    "El campo tarifaDiaria no alcanza el minimo para el tipo " + tipo
+            );
         }
     }
 
