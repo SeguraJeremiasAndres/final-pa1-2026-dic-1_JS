@@ -1,5 +1,7 @@
 package ar.edu.undec.adapter.handler;
 
+import ar.edu.undec.adapter.data.exception.DataBaseException;
+import ar.edu.undec.adapter.data.exception.FailedMapperException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,5 +37,21 @@ class GeneralExceptionHandlerTest {
                 handler.handlerVehiculoNoEncontrado(new VehiculoNoEncontradoException("no encontrado"));
 
         assertEquals(HttpStatus.NOT_FOUND, respuesta.getStatusCode());
+    }
+
+    @Test
+    void fallaDeBaseDeDatos_retorna500() {
+        ResponseEntity<?> respuesta =
+                handler.handlerBadRequest(new DataBaseException("fallo de persistencia"));
+
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, respuesta.getStatusCode());
+    }
+
+    @Test
+    void fallaDeMapper_retorna500() {
+        ResponseEntity<?> respuesta =
+                handler.handlerBadRequest(new FailedMapperException("fallo de mapeo"));
+
+        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, respuesta.getStatusCode());
     }
 }
