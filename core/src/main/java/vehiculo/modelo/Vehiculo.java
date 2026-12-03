@@ -38,12 +38,19 @@ public class Vehiculo {
                                        TipoVehiculo tipo, double tarifaDiaria) {
         validarObligatorio(id, "id");
         validarPatente(patente);
+        validarObligatorio(marca, "marca");
 
         return new Vehiculo(id, patente, marca, fechaIngreso, tipo, tarifaDiaria);
     }
 
     private static void validarObligatorio(Object valor, String campo) {
         if (valor == null) {
+            throw new CampoObligatorioException("El campo " + campo + " es obligatorio");
+        }
+    }
+
+    private static void validarObligatorio(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
             throw new CampoObligatorioException("El campo " + campo + " es obligatorio");
         }
     }
