@@ -52,6 +52,9 @@ public class Vehiculo {
         if (patente == null) {
             throw new PatenteNulaException("la patente no puede ser nula");
         }
+        if (patente.isBlank()) {
+            throw new CampoObligatorioException("El campo patente es obligatorio");
+        }
         if (!FORMATO_PATENTE.matcher(patente).matches()) {
             throw new PatenteFormatoInvalidoException("el formato de la patente es inválido");
         }
